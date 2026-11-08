@@ -231,3 +231,119 @@ section[id] {
 .animate-pop-in { animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .animate-hero-in { animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+/* Typed-text cursor */
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background: var(--color-brand);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Gradient text that keeps flowing */
+.text-gradient-flow {
+  background: linear-gradient(90deg, #008aff, #7a5cff, #f15767, #008aff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-flow 6s linear infinite;
+}
+
+/* Animated gradient bar */
+.gradient-bar {
+  background: linear-gradient(90deg, #008aff, #7a5cff, #f15767, #ffb340, #008aff);
+  background-size: 200% 100%;
+  animation: gradient-flow 3s linear infinite;
+}
+
+/* Progress bar with moving stripes */
+.bar-stripes {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.28) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.28) 75%,
+    transparent 75%
+  );
+  background-size: 40px 40px;
+  animation: stripes 0.8s linear infinite;
+}
+
+/* Pulsing ring behind an element (parent needs `relative`) */
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-brand);
+  animation: pulse-ring 2.6s ease-out infinite;
+  animation-delay: var(--ring-delay, 0s);
+  pointer-events: none;
+}
+
+/* Shimmer light sweep (parent needs `relative overflow-hidden`) */
+.shimmer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 3.6s ease-in-out infinite;
+  animation-delay: var(--shimmer-delay, 0s);
+  pointer-events: none;
+}
+
+/* Endless marquee track: pauses while the visitor hovers it */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Footer waves */
+.wave-track {
+  width: 200%;
+  animation: wave-slide 18s linear infinite;
+}
+
+/* Testimonials timer bar */
+.carousel-progress {
+  transform-origin: left;
+  animation: progress-fill 5s linear forwards;
+}
+
+/* Full-screen preloader (see components/ui/Preloader.tsx) */
+.preloader {
+  animation: preloader-failsafe 0.4s ease 8s forwards;
+}
+
+/* Heading underline: sweeps in a loop and stays open while hovered or touched */
+.heading-underline {
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: underline-sweep 5s ease-in-out infinite;
+}
+.heading-underline[data-active="true"] {
+  animation: none;
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Lines that draw themselves when their parent .reveal becomes visible */
+.draw-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+.reveal.is-visible .draw-line {
+  transform: scaleX(1);
+}
+
