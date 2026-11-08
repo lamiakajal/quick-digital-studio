@@ -22,7 +22,7 @@ Instead of a fixed white, components use colours that change with the theme:
 | `bg-card` | `#ffffff` | `#131d35` | cards, inputs on cards, floating chips |
 | `text-ink` | `#0f2656` | `#e8eefc` | main text, borders (`border-ink/10`) |
 | `text-ink-soft` | `#46547c` | `#a5b4d8` | secondary text |
-| `bg-brand-light` | `#e6f3ff` | `#10244a` | tinted sections and pills |
+| `bg-brand-light` | `#e6f3ff` | `#0e2142` | tinted sections and pills |
 | `bg-blush` `bg-mint` `bg-peach` `bg-lilac` | pastel | deep tinted | feature cards, badges |
 | `bg-night` | `#091a3d` | `#060d1c` | footer and reviews section |
 | `shadow-shade/10` | navy | black | soft drop shadows |
