@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens (Tailwind 4 turns these into utilities like bg-brand, text-ink)
+   ========================================================================== */
+@theme {
+  --color-ink: #0f2656;
+  --color-ink-soft: #46547c;
+  --color-brand: #008aff;
+  --color-brand-dark: #0069c9;
+  --color-brand-light: #e6f3ff;
+  --color-coral: #f15767;
+  --color-blush: #fbe9eb;
+  --color-mint: #eaf7f3;
+  --color-peach: #fdf5e7;
+  --color-lilac: #efeafc;
+  --color-night: #091a3d;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ==========================================================================
+   Base styles
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  /* Floating decorations must never create horizontal scroll on phones */
+  overflow-x: clip;
+}
+
+body {
+  color: var(--color-ink);
+  background-color: #ffffff;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Visible keyboard focus for every interactive element */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Offset anchor targets so the fixed navbar never covers section titles */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
