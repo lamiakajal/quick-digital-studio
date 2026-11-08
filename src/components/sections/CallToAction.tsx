@@ -3,7 +3,7 @@ import Reveal from "../ui/Reveal";
 
 export default function CallToAction() {
   return (
-    <section aria-labelledby="cta-title" className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <section aria-labelledby="cta-title" className="bg-surface px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <Reveal direction="zoom">
         <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-brand-dark to-[#7a5cff] px-6 py-14 text-center shadow-2xl shadow-brand/30 sm:px-12 sm:py-20">
           {/* Moving decorations */}

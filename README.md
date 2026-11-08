@@ -31,6 +31,7 @@ Designed and developed by **[Lamia Kajal](https://github.com/lamiakajal)** · [l
 - **Loop animations everywhere:** typed hero headline, floating illustrations and chips, drifting blobs, marquee of technologies, pulsing icon rings, shimmering buttons, bobbing icons, spinning orbits and animated footer waves.
 - Scroll-reveal entrances, count-up statistics, 3D tilt cards, filterable project grid, swipeable testimonials carousel and a smooth FAQ accordion.
 - Fully responsive for phones, tablets, laptops and ultra-wide screens. Animations switch off for visitors who prefer reduced motion.
+- **Light and dark mode** with an animated sun/moon switch, a hand-picked dark palette, no flash on load and automatic following of the system setting. See [docs/THEMING.md](docs/THEMING.md).
 - Custom, animated **404 page** with "Back to home" and "Go back" buttons, plus friendly error pages.
 
 **Sections:** Hero · Tech marquee · Stats · Features · Process · Work · Testimonials · About · FAQ · Call to action · Contact · Footer · Privacy policy
@@ -48,7 +49,7 @@ Designed and developed by **[Lamia Kajal](https://github.com/lamiakajal)** · [l
 
 **Quality**
 
-- 36 automated tests (Node's test runner with `tsx`), ESLint, strict type checking and a GitHub Actions pipeline.
+- 40 automated tests (Node's test runner with `tsx`), ESLint, strict type checking and a GitHub Actions pipeline.
 
 ---
 
@@ -141,7 +142,7 @@ Open [http://localhost:3000](http://localhost:3000). Without `MONGODB_URI` the a
 ```text
 quick-digital-studio/
 ├── .github/                   # CI workflow, issue and pull request templates
-├── docs/                      # Architecture, API, deployment, MongoDB, SEO and animation guides
+├── docs/                      # Architecture, API, deployment, MongoDB, SEO, animation and theming guides
 ├── public/                    # Illustrations, logo and Open Graph image
 ├── scripts/                   # Helper scripts (admin key generator)
 ├── src/

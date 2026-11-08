@@ -41,7 +41,7 @@ export default function Stats() {
         <div className="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {stats.map((item, index) => (
             <Reveal key={item.id} delay={index * 100} direction="zoom">
-              <div className="group rounded-3xl border border-ink/10 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/10">
+              <div className="group rounded-3xl border border-ink/10 bg-card p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/10">
                 <p className={`text-4xl font-bold sm:text-5xl ${item.color}`}>
                   <Counter end={item.end} suffix={item.suffix} decimals={item.decimals ?? 0} />
                 </p>

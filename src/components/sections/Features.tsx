@@ -13,7 +13,7 @@ const toneClasses: Record<FeatureItem["tone"], string> = {
 
 export default function Features() {
   return (
-    <section id="features" className="bg-white py-20 sm:py-24">
+    <section id="features" className="bg-surface py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mb-14 sm:mb-16">
           <SectionHeading
@@ -28,9 +28,9 @@ export default function Features() {
             <Reveal key={item.id} delay={index * 140} className="h-full">
               <TiltCard className="h-full">
                 <article
-                  className={`group flex h-full flex-col rounded-3xl p-7 transition-shadow duration-300 hover:shadow-2xl hover:shadow-ink/10 sm:p-8 ${toneClasses[item.tone]}`}
+                  className={`group flex h-full flex-col rounded-3xl p-7 transition-shadow duration-300 hover:shadow-2xl hover:shadow-shade/10 sm:p-8 ${toneClasses[item.tone]}`}
                 >
-                  <div className="flex h-48 items-center justify-center">
+                  <div className="flex h-48 items-center justify-center rounded-2xl dark:bg-slate-100/95 dark:p-3">
                     <Image
                       src={item.image}
                       alt=""

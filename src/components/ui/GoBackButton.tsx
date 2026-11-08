@@ -20,7 +20,7 @@ export default function GoBackButton({ className = "" }: GoBackButtonProps) {
     <button
       type="button"
       onClick={handleClick}
-      className={`cursor-pointer rounded-full border-2 border-ink/15 bg-white px-7 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand active:scale-95 ${className}`}
+      className={`cursor-pointer rounded-full border-2 border-ink/15 bg-card px-7 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand active:scale-95 ${className}`}
     >
       Go back
     </button>

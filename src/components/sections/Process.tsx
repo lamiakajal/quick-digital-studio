@@ -47,7 +47,7 @@ export default function Process() {
                     className={`pulse-ring relative z-10 flex h-20 w-20 items-center justify-center rounded-full text-white shadow-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 ${colors[index % colors.length]}`}
                   >
                     {icons[step.icon]}
-                    <span className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-ink shadow-md">
+                    <span className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-card text-xs font-bold text-ink shadow-md">
                       {index + 1}
                     </span>
                   </div>

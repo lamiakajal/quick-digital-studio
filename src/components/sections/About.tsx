@@ -8,7 +8,7 @@ const skills = ["Next.js", "TypeScript", "Node.js", "MongoDB", "UI design", "SEO
 /** "Meet the maker" section: introduces Lamia Kajal, the person behind the studio. */
 export default function About() {
   return (
-    <section id="about" className="bg-white py-20 sm:py-24">
+    <section id="about" className="bg-surface py-20 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         {/* Monogram with orbiting rings */}
         <Reveal direction="left" className="flex justify-center">

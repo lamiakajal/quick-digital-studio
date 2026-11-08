@@ -39,7 +39,7 @@ interface ContactResponse {
 }
 
 const fieldClass =
-  "w-full rounded-2xl border border-ink/15 bg-white px-5 py-3.5 text-sm text-ink placeholder:text-ink-soft/60 transition-all duration-300 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15 aria-[invalid=true]:border-coral";
+  "w-full rounded-2xl border border-ink/15 bg-surface px-5 py-3.5 text-sm text-ink placeholder:text-ink-soft/60 transition-all duration-300 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15 aria-[invalid=true]:border-coral";
 
 const infoCards = [
   {
@@ -117,7 +117,7 @@ export default function Contact() {
   const isSending = status === "sending";
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-white py-20 sm:py-24">
+    <section id="contact" className="relative overflow-hidden bg-surface py-20 sm:py-24">
       <div aria-hidden="true" className="animate-drift pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-brand/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -132,7 +132,7 @@ export default function Contact() {
         <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
           {/* Contact details */}
           <Reveal direction="left" className="space-y-4 lg:col-span-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-1.5 text-sm font-semibold text-emerald-700">
+            <div className="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
@@ -153,7 +153,7 @@ export default function Contact() {
                 </>
               );
               const classes =
-                "group flex items-center gap-4 rounded-2xl border border-ink/10 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/10";
+                "group flex items-center gap-4 rounded-2xl border border-ink/10 bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/10";
               return href ? (
                 <a key={id} href={href} className={classes}>
                   {content}
@@ -171,7 +171,7 @@ export default function Contact() {
             <form
               onSubmit={handleSubmit}
               aria-describedby="form-feedback"
-              className="relative rounded-3xl border border-ink/10 bg-white p-6 shadow-2xl shadow-ink/10 sm:p-8"
+              className="relative rounded-3xl border border-ink/10 bg-card p-6 shadow-2xl shadow-shade/10 sm:p-8"
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -323,7 +323,7 @@ export default function Contact() {
                   className={`text-sm font-semibold ${
                     feedback
                       ? status === "success"
-                        ? "rounded-2xl border border-emerald-300 bg-mint px-4 py-3 text-emerald-700"
+                        ? "rounded-2xl border border-emerald-300 bg-mint px-4 py-3 text-emerald-700 dark:border-emerald-700 dark:text-emerald-300"
                         : "rounded-2xl border border-coral/40 bg-blush px-4 py-3 text-coral"
                       : ""
                   }`}

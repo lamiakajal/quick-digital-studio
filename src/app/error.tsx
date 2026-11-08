@@ -15,7 +15,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   }, [error]);
 
   return (
-    <section className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-blush/60 to-white px-6 pt-24 text-center">
+    <section className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-blush/60 to-surface px-6 pt-24 text-center">
       <p aria-hidden="true" className="animate-float text-7xl font-bold text-coral sm:text-8xl">
         Oops!
       </p>
@@ -31,7 +31,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
         </button>
         <Link
           href="/"
-          className="rounded-full border-2 border-ink/15 bg-white px-7 py-3.5 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-brand hover:text-brand"
+          className="rounded-full border-2 border-ink/15 bg-card px-7 py-3.5 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-brand hover:text-brand"
         >
           Back to home
         </Link>

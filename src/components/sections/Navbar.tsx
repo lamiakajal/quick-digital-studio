@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaBars, FaTimes } from "react-icons/fa";
 import Logo from "../ui/Logo";
+import ThemeToggle from "../ui/ThemeToggle";
 import { navLinks } from "../../lib/site";
 
 const sectionIds = navLinks.map((item) => item.id);
@@ -74,7 +75,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ${
-        scrolled || open ? "bg-white/90 py-3 shadow-lg shadow-ink/5 backdrop-blur-lg" : "bg-transparent py-5"
+        scrolled || open ? "bg-surface/90 py-3 shadow-lg shadow-shade/5 backdrop-blur-lg" : "bg-transparent py-5"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -106,6 +107,8 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
+
           <Link
             href="/#contact"
             className="shimmer relative hidden overflow-hidden rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition-all hover:-translate-y-0.5 hover:bg-brand-dark sm:inline-block"

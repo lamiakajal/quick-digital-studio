@@ -8,6 +8,7 @@ import Preloader from "../components/ui/Preloader";
 import RouteProgress from "../components/ui/RouteProgress";
 import ScrollProgress from "../components/ui/ScrollProgress";
 import { siteConfig } from "../lib/site";
+import { themeInitScript } from "../lib/theme";
 
 const title = `${siteConfig.name} | Digital Studio by ${siteConfig.author.name}`;
 
@@ -65,13 +66,20 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  // The browser UI (address bar on phones) matches the system theme
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the theme script adds the "dark" class before React loads
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Applies the saved (or system) theme before the first paint, so there is no flash */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/*
           The font is loaded by the visitor's browser instead of during `next build`,
           so a slow or blocked connection to Google can never break the build (CI).
