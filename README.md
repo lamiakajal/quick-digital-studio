@@ -64,3 +64,54 @@ Designed and developed by **[Lamia Kajal](https://github.com/lamiakajal)** · [l
 | Tests | `node:test` and `tsx` |
 | CI/CD | GitHub Actions and Vercel |
 
+---
+
+## 🚀 Getting Started
+
+**Requirements:** Node.js 22 or newer (`nvm use` reads `.nvmrc`).
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/lamiakajal/quick-digital-studio.git
+cd quick-digital-studio
+
+# 2. Install dependencies
+npm install
+
+# 3. Create your environment file
+cp .env.example .env.local
+
+# 4. Generate a secret for the admin API and paste it into .env.local
+npm run keygen
+
+# 5. Start the development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Without `MONGODB_URI` the app stores data in `./.data`.
+
+### Scripts
+
+| Command | Description |
+| ------- | ----------- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Run the production build |
+| `npm run lint` | Lint the code with ESLint |
+| `npm run typecheck` | Check the types with TypeScript |
+| `npm test` | Run the unit and API tests |
+| `npm run keygen` | Print a random secret for `ADMIN_API_KEY` |
+
+### Environment variables
+
+| Variable | Required | Description |
+| -------- | -------- | ----------- |
+| `NEXT_PUBLIC_SITE_URL` | recommended | Public URL (canonical links, sitemap, Open Graph). Defaults to `https://lamiakajal.com` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | recommended | Email shown on the page |
+| `MONGODB_URI` | production | MongoDB connection string. Empty = JSON-file fallback |
+| `MONGODB_DB` | optional | Database name (default `quick`) |
+| `ADMIN_API_KEY` | for admin API | Secret sent in the `x-api-key` header |
+| `GOOGLE_SITE_VERIFICATION` | optional | Google Search Console token |
+| `RATE_LIMIT_MAX` | optional | Write requests per minute per IP (default `5`) |
+| `DATA_DIR` | optional | Folder of the JSON fallback store |
+
