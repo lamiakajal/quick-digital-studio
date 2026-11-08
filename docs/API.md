@@ -57,3 +57,29 @@ curl -X POST http://localhost:3000/api/contact \
 ### `POST /api/newsletter`
 Subscribes an email address. Subscribing twice is safe: the second call returns `200` with `alreadySubscribed: true`.
 
+## Admin endpoints
+
+Send the secret from `ADMIN_API_KEY` in the `x-api-key` header.
+
+| Endpoint | Description |
+| -------- | ----------- |
+| `GET /api/admin/messages?status=new&limit=20&offset=0` | Messages, newest first (`limit` max 100, `status` optional) |
+| `PATCH /api/admin/messages/:id` | Body `{ "status": "new" \| "read" \| "archived" }` |
+| `DELETE /api/admin/messages/:id` | Permanently delete a message |
+| `GET /api/admin/subscribers?limit=20&offset=0` | Newsletter subscribers |
+| `GET /api/admin/stats` | `{ stats: { messages, unread, subscribers } }` |
+
+```bash
+curl http://localhost:3000/api/admin/messages -H "x-api-key: $ADMIN_API_KEY"
+```
+
+On Windows PowerShell use `curl.exe` instead of `curl`.
+
+## Protections built in
+
+- **Validation and sanitising** of every field (trimmed, control characters removed, length limits).
+- **Honeypot field** (`website`): bots that fill it get a fake success response and nothing is stored.
+- **Rate limiting:** 5 write requests per minute per IP by default (`RATE_LIMIT_MAX`).
+- **Same-origin check:** browser requests from other sites are rejected.
+- **Body size limit** of 10 KB and a strict `Content-Type` check.
+- **Constant-time API key comparison** for admin routes.
