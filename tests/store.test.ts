@@ -81,3 +81,17 @@ runContract("file store", async () => {
   tempDirs.push(dir);
   return createFileStore(() => dir);
 });
+
+runContract("mongodb store (fake db)", async () => {
+  // One fake database per store, shared by every operation of that store
+  const db = createFakeDb();
+  return createMongoStore(async () => db);
+});
+
+test("file store rejects invalid collection names", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "quick-store-"));
+  tempDirs.push(dir);
+  const store = createFileStore(() => dir);
+  // @ts-expect-error - deliberately passing a name that is not a CollectionName
+  await assert.rejects(() => store.insert("../evil", {}), /Invalid collection name/);
+});
