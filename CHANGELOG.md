@@ -3,6 +3,15 @@
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com),
 and the project uses [Semantic Versioning](https://semver.org).
 
+## [1.1.0]
+
+### Added
+- Light and dark mode with an animated sun/moon toggle in the navbar.
+- Dark palette with semantic `surface` and `card` colours, a light-text logo and light plates behind the illustrations.
+- No-flash theme loading, saved choice in `localStorage` and live following of the system setting.
+- Theme-aware browser colour (`theme-color`) and native form controls/scrollbars (`color-scheme`).
+- Theming guide and tests for the theme init script.
+
 ## [1.0.0]
 
 ### Added
