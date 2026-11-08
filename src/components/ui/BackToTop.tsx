@@ -42,19 +42,19 @@ export default function BackToTop() {
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-5 right-5 z-40 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-white shadow-xl shadow-ink/20 transition-all duration-300 hover:scale-110 active:scale-90 sm:bottom-8 sm:right-8 ${
+      className={`fixed bottom-5 right-5 z-40 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-card shadow-xl shadow-shade/20 transition-all duration-300 hover:scale-110 active:scale-90 sm:bottom-8 sm:right-8 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"
       }`}
     >
       <svg className="absolute inset-0 -rotate-90" viewBox="0 0 50 50" aria-hidden="true">
-        <circle cx="25" cy="25" r={RADIUS} fill="none" stroke="#e6f3ff" strokeWidth="3" />
+        <circle cx="25" cy="25" r={RADIUS} fill="none" className="stroke-brand-light" strokeWidth="3" />
         <circle
           ref={ringRef}
           cx="25"
           cy="25"
           r={RADIUS}
           fill="none"
-          stroke="#008aff"
+          className="stroke-brand"
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray={CIRCUMFERENCE}

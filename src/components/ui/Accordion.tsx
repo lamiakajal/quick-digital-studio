@@ -24,7 +24,7 @@ export default function Accordion({ items }: AccordionProps) {
         return (
           <div
             key={item.id}
-            className={`overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
+            className={`overflow-hidden rounded-2xl border bg-card transition-all duration-300 ${
               open ? "border-brand shadow-xl shadow-brand/10" : "border-ink/10 hover:border-brand/40"
             }`}
           >

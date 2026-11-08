@@ -16,8 +16,9 @@ interface ButtonLinkProps {
 
 const variants: Record<Variant, string> = {
   primary: "bg-brand text-white shadow-lg shadow-brand/30 hover:bg-brand-dark hover:shadow-brand/50",
-  ghost: "border-2 border-ink/15 bg-white text-ink hover:border-brand hover:text-brand",
-  white: "bg-white text-ink shadow-lg shadow-black/10 hover:bg-brand-light",
+  ghost: "border-2 border-ink/15 bg-card text-ink hover:border-brand hover:text-brand",
+  // Always white with navy text: it sits on the blue gradient banner in both themes
+  white: "bg-white text-[#0f2656] shadow-lg shadow-black/10 hover:bg-white/90",
 };
 
 /** Rounded call-to-action link with a looping light sweep and an arrow. */

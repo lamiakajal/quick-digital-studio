@@ -20,7 +20,7 @@ export default function Marquee({ items }: MarqueeProps) {
             key={`${item}-${index}`}
             // The second copy is decoration only
             aria-hidden={index >= items.length}
-            className="mx-2 shrink-0 rounded-full border border-ink/10 bg-white px-6 py-2.5 text-sm font-semibold text-ink-soft shadow-sm transition-colors hover:border-brand hover:text-brand"
+            className="mx-2 shrink-0 rounded-full border border-ink/10 bg-card px-6 py-2.5 text-sm font-semibold text-ink-soft shadow-sm transition-colors hover:border-brand hover:text-brand"
           >
             {item}
           </li>

@@ -76,7 +76,7 @@ export default function Preloader() {
     <div
       role="status"
       aria-live="polite"
-      className={`preloader fixed inset-0 z-[2000] flex flex-col items-center justify-center overflow-hidden bg-white transition-all duration-[600ms] ease-out ${
+      className={`preloader fixed inset-0 z-[2000] flex flex-col items-center justify-center overflow-hidden bg-surface transition-all duration-[600ms] ease-out ${
         phase === "leaving" ? "pointer-events-none -translate-y-6 opacity-0" : "translate-y-0 opacity-100"
       }`}
     >
