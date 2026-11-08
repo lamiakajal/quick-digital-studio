@@ -9,9 +9,57 @@ import RouteProgress from "../components/ui/RouteProgress";
 import ScrollProgress from "../components/ui/ScrollProgress";
 import { siteConfig } from "../lib/site";
 
+const title = `${siteConfig.name} | Digital Studio by ${siteConfig.author.name}`;
+
 export const metadata: Metadata = {
-  title: siteConfig.name,
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: title,
+    template: `%s | ${siteConfig.name} by ${siteConfig.author.name}`,
+  },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: siteConfig.keywords,
+  authors: [{ name: siteConfig.author.name, url: siteConfig.author.website }],
+  creator: siteConfig.author.name,
+  publisher: siteConfig.author.name,
+  category: "technology",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    url: siteConfig.url,
+    siteName: `${siteConfig.name} by ${siteConfig.author.name}`,
+    locale: "en_US",
+    title,
+    description: siteConfig.description,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} - digital studio by ${siteConfig.author.name}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: siteConfig.description,
+    images: ["/og-image.png"],
+  },
+  // Optional: set GOOGLE_SITE_VERIFICATION to prove ownership in Google Search Console
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 export const viewport: Viewport = {
