@@ -365,3 +365,28 @@ section[id] {
   transform: none;
 }
 
+/* ==========================================================================
+   Respect visitors who prefer reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal { opacity: 1; transform: none; }
+  .heading-underline { transform: scaleX(1); opacity: 1; }
+  .draw-line { transform: scaleX(1); }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+
+  /* No auto-advancing carousel for visitors who asked for less motion */
+  .carousel-progress {
+    animation: none !important;
+    transform: scaleX(0);
+  }
+}
