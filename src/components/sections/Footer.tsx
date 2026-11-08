@@ -59,7 +59,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4">
-            <Logo light className="h-9" />
+            <Logo onDark className="h-9" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
               {siteConfig.legalName} builds fast, accessible and beautifully animated websites with a real backend.
               Designed and developed by {siteConfig.author.name}.
