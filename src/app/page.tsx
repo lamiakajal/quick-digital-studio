@@ -9,10 +9,13 @@ import Stats from "../components/sections/Stats";
 import TechMarquee from "../components/sections/TechMarquee";
 import Testimonials from "../components/sections/Testimonials";
 import Work from "../components/sections/Work";
+import JsonLd from "../components/seo/JsonLd";
+import { faqs } from "../data/faqs";
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd faqs={faqs} />
       <Hero />
       <TechMarquee />
       <Stats />
