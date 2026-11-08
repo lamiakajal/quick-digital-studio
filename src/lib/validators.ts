@@ -88,3 +88,50 @@ export function validateContact(input: unknown): ValidationResult<ContactInput> 
   return { valid, errors, data: valid ? data : null, spam };
 }
 
+/** Validate the newsletter subscription payload. */
+export function validateSubscribe(input: unknown): ValidationResult<{ email: string }> {
+  if (!isRecord(input)) {
+    return { valid: false, errors: { body: "Invalid request body" }, data: null, spam: false };
+  }
+  const email = cleanText(input.email).toLowerCase();
+  const errors: Record<string, string> = {};
+
+  if (!email) errors.email = "Email is required";
+  else if (!isValidEmail(email)) errors.email = "Please enter a valid email address";
+
+  const spam = cleanText(input.website) !== "";
+  const valid = Object.keys(errors).length === 0;
+  return { valid, errors, data: valid ? { email } : null, spam };
+}
+
+/** Validate the body of PATCH /api/admin/messages/:id. */
+export function validateStatusUpdate(input: unknown): ValidationResult<{ status: MessageStatus }> {
+  if (!isRecord(input)) {
+    return { valid: false, errors: { body: "Invalid request body" }, data: null, spam: false };
+  }
+  const status = cleanText(input.status);
+  const match = MESSAGE_STATUSES.find((item) => item === status);
+  if (!match) {
+    return { valid: false, errors: { status: "Status must be new, read or archived" }, data: null, spam: false };
+  }
+  return { valid: true, errors: {}, data: { status: match }, spam: false };
+}
+
+export interface Pagination {
+  limit: number;
+  offset: number;
+}
+
+/** Parse ?limit=&offset= query values into safe integers. */
+export function parsePagination(
+  searchParams: URLSearchParams,
+  options: { defaultLimit?: number; maxLimit?: number } = {}
+): Pagination {
+  const { defaultLimit = 20, maxLimit = 100 } = options;
+  const limit = Number.parseInt(searchParams.get("limit") ?? "", 10);
+  const offset = Number.parseInt(searchParams.get("offset") ?? "", 10);
+  return {
+    limit: Number.isFinite(limit) && limit > 0 ? Math.min(limit, maxLimit) : defaultLimit,
+    offset: Number.isFinite(offset) && offset > 0 ? offset : 0,
+  };
+}
