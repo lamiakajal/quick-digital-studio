@@ -214,3 +214,20 @@ section[id] {
   to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
+/* ==========================================================================
+   Animation utility classes
+   ========================================================================== */
+.animate-float { animation: float-y 6s ease-in-out infinite; will-change: transform; }
+.animate-float-slow { animation: float-y 9s ease-in-out infinite; will-change: transform; }
+.animate-float-tilt { animation: float-tilt 7s ease-in-out infinite; will-change: transform; }
+.animate-drift { animation: drift 18s ease-in-out infinite; will-change: transform; }
+.animate-bob { animation: bob 3.2s ease-in-out infinite; }
+.animate-nudge { animation: nudge-x 1.6s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 24s linear infinite; }
+.animate-spin-reverse { animation: spin-reverse 32s linear infinite; }
+.animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+.animate-glow { animation: glow-breathe 2.6s ease-out infinite; }
+.animate-glitch { animation: glitch 4s linear infinite; }
+.animate-pop-in { animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-hero-in { animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
