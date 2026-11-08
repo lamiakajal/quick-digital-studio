@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaBars, FaTimes } from "react-icons/fa";
 import Logo from "../ui/Logo";
+import ThemeToggle from "../ui/ThemeToggle";
 import { navLinks } from "../../lib/site";
 
 const sectionIds = navLinks.map((item) => item.id);
@@ -106,6 +107,8 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
+
           <Link
             href="/#contact"
             className="shimmer relative hidden overflow-hidden rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition-all hover:-translate-y-0.5 hover:bg-brand-dark sm:inline-block"
