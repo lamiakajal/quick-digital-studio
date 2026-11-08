@@ -27,14 +27,14 @@ export default function Footer() {
         <svg className="wave-track block h-16 sm:h-24" viewBox="0 0 2880 120" preserveAspectRatio="none">
           <path
             d="M0 60 C 240 120 480 0 720 60 C 960 120 1200 0 1440 60 C 1680 120 1920 0 2160 60 C 2400 120 2640 0 2880 60 L2880 120 L0 120 Z"
-            fill="#091a3d"
+            className="fill-night"
             fillOpacity="0.55"
           />
         </svg>
         <svg className="wave-track absolute inset-x-0 bottom-0 block h-12 sm:h-16" viewBox="0 0 2880 120" preserveAspectRatio="none" style={{ animationDuration: "26s" }}>
           <path
             d="M0 80 C 300 20 540 120 720 70 C 900 20 1200 110 1440 80 C 1740 20 1980 120 2160 70 C 2340 20 2640 110 2880 80 L2880 120 L0 120 Z"
-            fill="#091a3d"
+            className="fill-night"
           />
         </svg>
       </div>
