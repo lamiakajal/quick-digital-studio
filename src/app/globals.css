@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens (Tailwind 4 turns these into utilities like bg-brand, text-ink)
+   ========================================================================== */
+@theme {
+  --color-ink: #0f2656;
+  --color-ink-soft: #46547c;
+  --color-brand: #008aff;
+  --color-brand-dark: #0069c9;
+  --color-brand-light: #e6f3ff;
+  --color-coral: #f15767;
+  --color-blush: #fbe9eb;
+  --color-mint: #eaf7f3;
+  --color-peach: #fdf5e7;
+  --color-lilac: #efeafc;
+  --color-night: #091a3d;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ==========================================================================
+   Base styles
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  /* Floating decorations must never create horizontal scroll on phones */
+  overflow-x: clip;
+}
+
+body {
+  color: var(--color-ink);
+  background-color: #ffffff;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Visible keyboard focus for every interactive element */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Offset anchor targets so the fixed navbar never covers section titles */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Branded scrollbar: gradient thumb in Chrome, Edge and Safari
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #eef3fb;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-brand), var(--color-coral));
+  border-radius: 999px;
+  border: 2px solid #eef3fb;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-brand-dark), var(--color-coral));
+}
+
+/* Firefox has no gradient scrollbars, so it gets a thin coloured one */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand) #eef3fb;
+  }
+}
+
+/* ==========================================================================
+   Keyframes (every loop only changes transform, opacity or background-position)
+   ========================================================================== */
+
+/* Gentle vertical floating */
+@keyframes float-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -16px, 0); }
+}
+
+/* Floating with a slight rotation, used for chips and shapes */
+@keyframes float-tilt {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(8px, -14px, 0) rotate(3deg); }
+}
+
+/* Soft blobs drifting across the hero background */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(50px, -36px, 0) scale(1.14); }
+  66% { transform: translate3d(-40px, 30px, 0) scale(0.92); }
+}
+
+/* Expanding ring that fades out */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Light sweep across buttons */
+@keyframes shimmer {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  55%, 100% { transform: translateX(300%) skewX(-20deg); }
+}
+
+/* Moving gradient (text, bars, borders) */
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Small bobbing motion for icons */
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+/* Arrow nudging to the right */
+@keyframes nudge-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+/* Endless marquee: the list is rendered twice, so -50% loops seamlessly */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Blinking text cursor */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Cards popping in after a filter change */
+@keyframes pop-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* One-time entrance for the hero (works without JavaScript) */
+@keyframes hero-in {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Footer waves sliding sideways */
+@keyframes wave-slide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Glitch effect for the 404 number */
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate3d(0, 0, 0); text-shadow: none; }
+  92% { transform: translate3d(-4px, 1px, 0); text-shadow: 3px 0 var(--color-coral), -3px 0 var(--color-brand); }
+  94% { transform: translate3d(4px, -1px, 0); text-shadow: -3px 0 var(--color-coral), 3px 0 var(--color-brand); }
+  96% { transform: translate3d(-2px, 0, 0); text-shadow: 2px 0 var(--color-coral), -2px 0 var(--color-brand); }
+}
+
+/* Twinkling dots */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Heading underline growing from the center and fading back */
+@keyframes underline-sweep {
+  0%, 15% { transform: scaleX(0); opacity: 1; }
+  45%, 70% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* Testimonial timer (its end moves the carousel on) */
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Stripes moving inside progress bars */
+@keyframes stripes {
+  from { background-position: 0 0; }
+  to { background-position: 40px 0; }
+}
+
+/* Soft breathing glow */
+@keyframes glow-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 138, 255, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(0, 138, 255, 0); }
+}
+
+/* If JavaScript never finishes loading, the preloader hides itself after 8 seconds */
+@keyframes preloader-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+/* ==========================================================================
+   Animation utility classes
+   ========================================================================== */
+.animate-float { animation: float-y 6s ease-in-out infinite; will-change: transform; }
+.animate-float-slow { animation: float-y 9s ease-in-out infinite; will-change: transform; }
+.animate-float-tilt { animation: float-tilt 7s ease-in-out infinite; will-change: transform; }
+.animate-drift { animation: drift 18s ease-in-out infinite; will-change: transform; }
+.animate-bob { animation: bob 3.2s ease-in-out infinite; }
+.animate-nudge { animation: nudge-x 1.6s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 24s linear infinite; }
+.animate-spin-reverse { animation: spin-reverse 32s linear infinite; }
+.animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+.animate-glow { animation: glow-breathe 2.6s ease-out infinite; }
+.animate-glitch { animation: glitch 4s linear infinite; }
+.animate-pop-in { animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-hero-in { animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Typed-text cursor */
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background: var(--color-brand);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Gradient text that keeps flowing */
+.text-gradient-flow {
+  background: linear-gradient(90deg, #008aff, #7a5cff, #f15767, #008aff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-flow 6s linear infinite;
+}
+
+/* Animated gradient bar */
+.gradient-bar {
+  background: linear-gradient(90deg, #008aff, #7a5cff, #f15767, #ffb340, #008aff);
+  background-size: 200% 100%;
+  animation: gradient-flow 3s linear infinite;
+}
+
+/* Progress bar with moving stripes */
+.bar-stripes {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.28) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.28) 75%,
+    transparent 75%
+  );
+  background-size: 40px 40px;
+  animation: stripes 0.8s linear infinite;
+}
+
+/* Pulsing ring behind an element (parent needs `relative`) */
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-brand);
+  animation: pulse-ring 2.6s ease-out infinite;
+  animation-delay: var(--ring-delay, 0s);
+  pointer-events: none;
+}
+
+/* Shimmer light sweep (parent needs `relative overflow-hidden`) */
+.shimmer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 3.6s ease-in-out infinite;
+  animation-delay: var(--shimmer-delay, 0s);
+  pointer-events: none;
+}
+
+/* Endless marquee track: pauses while the visitor hovers it */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Footer waves */
+.wave-track {
+  width: 200%;
+  animation: wave-slide 18s linear infinite;
+}
+
+/* Testimonials timer bar */
+.carousel-progress {
+  transform-origin: left;
+  animation: progress-fill 5s linear forwards;
+}
+
+/* Full-screen preloader (see components/ui/Preloader.tsx) */
+.preloader {
+  animation: preloader-failsafe 0.4s ease 8s forwards;
+}
+
+/* Heading underline: sweeps in a loop and stays open while hovered or touched */
+.heading-underline {
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: underline-sweep 5s ease-in-out infinite;
+}
+.heading-underline[data-active="true"] {
+  animation: none;
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Lines that draw themselves when their parent .reveal becomes visible */
+.draw-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+.reveal.is-visible .draw-line {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Scroll reveal (see components/ui/Reveal.tsx)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal[data-direction="left"] { transform: translate3d(-40px, 0, 0); }
+.reveal[data-direction="right"] { transform: translate3d(40px, 0, 0); }
+.reveal[data-direction="zoom"] { transform: scale(0.92); }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Respect visitors who prefer reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal { opacity: 1; transform: none; }
+  .heading-underline { transform: scaleX(1); opacity: 1; }
+  .draw-line { transform: scaleX(1); }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+
+  /* No auto-advancing carousel for visitors who asked for less motion */
+  .carousel-progress {
+    animation: none !important;
+    transform: scaleX(0);
+  }
+}
