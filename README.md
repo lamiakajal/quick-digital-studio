@@ -115,3 +115,52 @@ Open [http://localhost:3000](http://localhost:3000). Without `MONGODB_URI` the a
 | `RATE_LIMIT_MAX` | optional | Write requests per minute per IP (default `5`) |
 | `DATA_DIR` | optional | Folder of the JSON fallback store |
 
+---
+
+## 📡 API
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| GET | `/api/health` | Health check and active storage |
+| GET | `/api/projects` | Case studies (`?category=web\|app\|brand`) |
+| GET | `/api/testimonials` | Client reviews |
+| GET | `/api/faqs` | Frequently asked questions |
+| POST | `/api/contact` | Save a contact message |
+| POST | `/api/newsletter` | Subscribe an email |
+| GET | `/api/admin/messages` | List messages 🔒 |
+| PATCH / DELETE | `/api/admin/messages/:id` | Update status or delete a message 🔒 |
+| GET | `/api/admin/subscribers` | List subscribers 🔒 |
+| GET | `/api/admin/stats` | Totals 🔒 |
+
+🔒 = requires the `x-api-key` header. Details and examples: [docs/API.md](docs/API.md).
+
+---
+
+## 📂 Project Structure
+
+```text
+quick-digital-studio/
+├── .github/                   # CI workflow, issue and pull request templates
+├── docs/                      # Architecture, API, deployment, MongoDB, SEO and animation guides
+├── public/                    # Illustrations, logo and Open Graph image
+├── scripts/                   # Helper scripts (admin key generator)
+├── src/
+│   ├── app/
+│   │   ├── api/               # REST endpoints (route handlers)
+│   │   ├── layout.tsx         # Root layout: metadata, preloader, progress bars, navbar, footer
+│   │   ├── page.tsx           # Home page
+│   │   ├── privacy/           # Privacy policy page
+│   │   ├── globals.css        # Design tokens, keyframes and utilities
+│   │   └── not-found.tsx, error.tsx, global-error.tsx, robots.ts, sitemap.ts, manifest.ts
+│   ├── components/
+│   │   ├── sections/          # Navbar, Hero, Features, Process, Work, ..., Footer
+│   │   ├── ui/                # Preloader, Reveal, Counter, Marquee, TiltCard, ...
+│   │   └── seo/               # JSON-LD structured data
+│   ├── data/                  # Typed content (projects, FAQs, testimonials, ...)
+│   ├── lib/                   # Backend helpers: store, validators, rate limit, auth
+│   └── types/                 # Shared TypeScript types
+└── tests/                     # Unit and API tests
+```
+
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
