@@ -203,3 +203,14 @@ section[id] {
   to { background-position: 40px 0; }
 }
 
+/* Soft breathing glow */
+@keyframes glow-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 138, 255, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(0, 138, 255, 0); }
+}
+
+/* If JavaScript never finishes loading, the preloader hides itself after 8 seconds */
+@keyframes preloader-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
