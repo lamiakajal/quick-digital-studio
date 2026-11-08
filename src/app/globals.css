@@ -52,3 +52,30 @@ section[id] {
   color: #ffffff;
 }
 
+/* ==========================================================================
+   Branded scrollbar: gradient thumb in Chrome, Edge and Safari
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #eef3fb;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-brand), var(--color-coral));
+  border-radius: 999px;
+  border: 2px solid #eef3fb;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-brand-dark), var(--color-coral));
+}
+
+/* Firefox has no gradient scrollbars, so it gets a thin coloured one */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand) #eef3fb;
+  }
+}
+
