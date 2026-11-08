@@ -38,7 +38,7 @@ function BrowserMock({ accent, index }: { accent: Accent; index: number }) {
       <div
         aria-hidden="true"
         style={{ animationDelay: `${index * -1.2}s` }}
-        className="animate-float-slow w-4/5 rounded-xl bg-white p-3 shadow-2xl shadow-ink/20 transition-transform duration-500 group-hover:scale-105"
+        className="animate-float-slow w-4/5 rounded-xl bg-card p-3 shadow-2xl shadow-shade/20 transition-transform duration-500 group-hover:scale-105"
       >
         <div className="mb-3 flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-coral" />
@@ -62,7 +62,7 @@ export default function Work() {
   const visible = active === "all" ? projects : projects.filter((project) => project.category === active);
 
   return (
-    <section id="work" className="bg-white py-20 sm:py-24">
+    <section id="work" className="bg-surface py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mb-10">
           <SectionHeading
@@ -99,7 +99,7 @@ export default function Work() {
           {visible.map((project, index) => (
             <div key={project.id} style={{ animationDelay: `${index * 80}ms` }} className="animate-pop-in">
               <TiltCard max={5}>
-                <article className="group overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl hover:shadow-ink/10">
+                <article className="group overflow-hidden rounded-3xl border border-ink/10 bg-card shadow-sm transition-shadow duration-300 hover:shadow-2xl hover:shadow-ink/10">
                   <BrowserMock accent={project.accent} index={index} />
                   <div className="p-6">
                     <span className="text-xs font-semibold uppercase tracking-widest text-brand">
