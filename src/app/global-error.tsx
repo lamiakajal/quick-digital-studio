@@ -13,7 +13,7 @@ interface GlobalErrorProps {
 export default function GlobalError({ reset }: GlobalErrorProps) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col items-center justify-center bg-white px-6 text-center font-sans">
+      <body className="flex min-h-screen flex-col items-center justify-center bg-surface px-6 text-center font-sans">
         <h1 className="text-2xl font-bold text-ink sm:text-3xl">Something went seriously wrong</h1>
         <p className="mt-3 max-w-md text-ink-soft">The application hit an unexpected error. Please try again.</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

@@ -50,7 +50,7 @@ const sections: PolicySection[] = [
 
 export default function PrivacyPage() {
   return (
-    <section className="bg-gradient-to-b from-brand-light/50 to-white pb-20 pt-32 sm:pt-40">
+    <section className="bg-gradient-to-b from-brand-light/50 to-surface pb-20 pt-32 sm:pt-40">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl font-bold text-ink sm:text-5xl">Privacy Policy</h1>
         <p className="mt-3 text-sm text-ink-soft">Last updated: November 8, 2026</p>
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
 
         <div className="mt-10 space-y-6">
           {sections.map((section) => (
-            <article key={section.title} className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8">
+            <article key={section.title} className="rounded-3xl border border-ink/10 bg-card p-6 shadow-sm sm:p-8">
               <h2 className="text-xl font-semibold text-ink">{section.title}</h2>
               {section.body.map((paragraph) => (
                 <p key={paragraph} className="mt-3 text-[15px] leading-relaxed text-ink-soft">

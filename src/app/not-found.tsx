@@ -18,7 +18,7 @@ const quickLinks = [
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-brand-light/60 to-white px-6 pb-16 pt-32 text-center">
+    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-brand-light/60 to-surface px-6 pb-16 pt-32 text-center">
       {/* Decorative drifting blobs and twinkling dots */}
       <div aria-hidden="true" className="animate-drift pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-brand/20 blur-3xl" />
       <div aria-hidden="true" style={{ animationDelay: "-9s" }} className="animate-drift pointer-events-none absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-coral/20 blur-3xl" />
