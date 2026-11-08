@@ -25,3 +25,35 @@ Errors look like this (`details` is only present for validation errors):
 | 429 | Rate limit exceeded (see the `Retry-After` header) |
 | 503 | Admin API disabled (no `ADMIN_API_KEY` configured) |
 
+## Public endpoints
+
+### `GET /api/health`
+Liveness probe. Returns `{ ok, status, storage, uptimeSeconds, timestamp }`. `storage` is `mongodb` or `file`.
+
+### `GET /api/projects?category=web|app|brand`
+Case studies: `{ ok, total, projects: [{ id, title, category, summary, tags, accent }] }`.
+
+### `GET /api/testimonials` and `GET /api/faqs`
+Client reviews and frequently asked questions.
+
+### `POST /api/contact`
+Stores a contact message.
+
+| Field | Required | Rules |
+| ----- | -------- | ----- |
+| `name` | yes | 1-100 characters |
+| `email` | yes | valid email, max 254 characters |
+| `subject` | yes | 1-150 characters |
+| `message` | yes | 10-2000 characters |
+| `budget` | no | `not-sure`, `under-500`, `500-2000`, `2000-5000` or `5000-plus` |
+| `website` | no | honeypot, must stay empty |
+
+```bash
+curl -X POST http://localhost:3000/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Lamia","email":"lamia@example.com","subject":"Hello","message":"I would like to know more."}'
+```
+
+### `POST /api/newsletter`
+Subscribes an email address. Subscribing twice is safe: the second call returns `200` with `alreadySubscribed: true`.
+
