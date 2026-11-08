@@ -108,3 +108,48 @@ test("contact: rate limits repeated requests", async () => {
   assert.ok(response.headers.get("retry-after"));
   delete process.env.RATE_LIMIT_MAX;
 });
+
+test("newsletter: subscribes once and reports duplicates", async () => {
+  const first = await newsletterPost(post("/api/newsletter", { email: "n@example.com" }), undefined);
+  assert.equal(first.status, 201);
+  const second = await newsletterPost(post("/api/newsletter", { email: "N@example.com" }), undefined);
+  assert.equal(second.status, 200);
+  assert.equal((await read(second)).alreadySubscribed, true);
+
+  const subscribers = await read(await subscribersGet(admin("/api/admin/subscribers"), undefined));
+  assert.equal(subscribers.total, 1);
+});
+
+test("admin: requires the API key", async () => {
+  assert.equal((await messagesGet(admin("/api/admin/messages", {}, "wrong"), undefined)).status, 401);
+  const ok = await messagesGet(admin("/api/admin/messages"), undefined);
+  assert.equal(ok.status, 200);
+  assert.ok(((await read(ok)).total as number) >= 1);
+});
+
+test("admin: can mark a message as read and delete it", async () => {
+  const stored = await read(await contactPost(post("/api/contact", { ...good, subject: "To update" }), undefined));
+  const id = String(stored.id);
+
+  const patched = await messagePatch(
+    admin(`/api/admin/messages/${id}`, { method: "PATCH", body: JSON.stringify({ status: "read" }) }),
+    idParams(id)
+  );
+  assert.equal(patched.status, 200);
+  assert.equal(((await read(patched)).message as { status: string }).status, "read");
+
+  const invalid = await messagePatch(
+    admin(`/api/admin/messages/${id}`, { method: "PATCH", body: JSON.stringify({ status: "nope" }) }),
+    idParams(id)
+  );
+  assert.equal(invalid.status, 422);
+
+  assert.equal((await messageDelete(admin(`/api/admin/messages/${id}`, { method: "DELETE" }), idParams(id))).status, 200);
+  assert.equal((await messageDelete(admin(`/api/admin/messages/${id}`, { method: "DELETE" }), idParams(id))).status, 404);
+});
+
+test("admin: is disabled when no key is configured", async () => {
+  delete process.env.ADMIN_API_KEY;
+  assert.equal((await messagesGet(admin("/api/admin/messages"), undefined)).status, 503);
+  process.env.ADMIN_API_KEY = "secret";
+});
