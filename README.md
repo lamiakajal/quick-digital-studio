@@ -164,3 +164,32 @@ quick-digital-studio/
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+---
+
+## 🔎 SEO for "Lamia Kajal"
+
+The site is prepared so that people searching for **Lamia Kajal** can find it: the name appears in titles, metadata, structured data, the About section and the footer (with `rel="author"`). Rankings also need a few steps outside the code, such as Search Console verification and links from your profiles. Follow the checklist in [docs/SEO.md](docs/SEO.md).
+
+---
+
+## ☁️ Deployment
+
+Deploy on [Vercel](https://vercel.com), add the environment variables, and connect your domain. For production use **MongoDB Atlas**: see [docs/MONGODB.md](docs/MONGODB.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) first. To report a security problem, see [SECURITY.md](SECURITY.md).
+
+---
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).
+
+<div align="center">
+
+**Designed & developed by [Lamia Kajal](https://github.com/lamiakajal)**
+
+</div>
