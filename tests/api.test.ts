@@ -66,3 +66,45 @@ test("health and public content endpoints return data", async () => {
   assert.ok(Array.isArray((await read(await testimonialsGet())).testimonials));
   assert.ok(Array.isArray((await read(await faqsGet())).faqs));
 });
+
+test("contact: stores a valid message with status new", async () => {
+  const response = await contactPost(post("/api/contact", { ...good, budget: "2000-5000" }), undefined);
+  assert.equal(response.status, 201);
+  assert.ok((await read(response)).id);
+
+  const listed = await read(await messagesGet(admin("/api/admin/messages?status=new"), undefined));
+  const items = listed.items as { budget?: string; status: string }[];
+  assert.ok(items.some((item) => item.budget === "2000-5000" && item.status === "new"));
+});
+
+test("contact: rejects invalid input with field errors", async () => {
+  const response = await contactPost(post("/api/contact", { ...good, email: "nope" }), undefined);
+  assert.equal(response.status, 422);
+  const body = await read(response);
+  assert.ok((body.details as Record<string, string>).email);
+});
+
+test("contact: rejects bad JSON, wrong content type and cross-origin posts", async () => {
+  assert.equal((await contactPost(post("/api/contact", "{oops"), undefined)).status, 400);
+  assert.equal((await contactPost(post("/api/contact", good, { "content-type": "text/plain" }), undefined)).status, 415);
+  assert.equal((await contactPost(post("/api/contact", good, { origin: "https://evil.example" }), undefined)).status, 403);
+});
+
+test("contact: honeypot pretends success without storing", async () => {
+  const before = (await read(await statsGet(admin("/api/admin/stats"), undefined))).stats as { messages: number };
+  const response = await contactPost(post("/api/contact", { ...good, website: "spam" }), undefined);
+  assert.equal(response.status, 201);
+  const after = (await read(await statsGet(admin("/api/admin/stats"), undefined))).stats as { messages: number };
+  assert.equal(after.messages, before.messages);
+});
+
+test("contact: rate limits repeated requests", async () => {
+  process.env.RATE_LIMIT_MAX = "2";
+  resetWriteLimiter();
+  await contactPost(post("/api/contact", good), undefined);
+  await contactPost(post("/api/contact", good), undefined);
+  const response = await contactPost(post("/api/contact", good), undefined);
+  assert.equal(response.status, 429);
+  assert.ok(response.headers.get("retry-after"));
+  delete process.env.RATE_LIMIT_MAX;
+});
