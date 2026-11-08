@@ -99,7 +99,7 @@ export default function Work() {
           {visible.map((project, index) => (
             <div key={project.id} style={{ animationDelay: `${index * 80}ms` }} className="animate-pop-in">
               <TiltCard max={5}>
-                <article className="group overflow-hidden rounded-3xl border border-ink/10 bg-card shadow-sm transition-shadow duration-300 hover:shadow-2xl hover:shadow-ink/10">
+                <article className="group overflow-hidden rounded-3xl border border-ink/10 bg-card shadow-sm transition-shadow duration-300 hover:shadow-2xl hover:shadow-shade/10">
                   <BrowserMock accent={project.accent} index={index} />
                   <div className="p-6">
                     <span className="text-xs font-semibold uppercase tracking-widest text-brand">
